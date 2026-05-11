@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page d'accueil</title>
+  <link rel="icon" type="image/png" href="logo.jpg" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f5f5f5;
+    }
+
+    header {
+      background-color: #05775b;
+      color: #f5f5dc;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo-title img {
+      height: 120px;
+      width: auto;
+    }
+
+    .center-text {
+      flex: 1;
+      text-align: center;
+    }
+
+    .center-text h1 {
+      font-size: 2rem;
+      margin: 0;
+      animation: fadeInDown 2s ease-out;
+    }
+
+    .center-text p {
+      font-size: 1.2rem;
+      margin: 0;
+      animation: fadeInUp 3s ease-out;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === NAVIGATION === */
+    nav {
+      background-color: #f5f5dc;
+      display: flex;
+      justify-content: center;
+      padding: 0.5rem 1rem;
+    }
+
+    #navLinks {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    #navLinks li {
+      position: relative;
+    }
+
+    #navLinks a, .search-btn {
+      text-decoration: none;
+      color: #05775b;
+      padding: 10px 14px;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    #navLinks a:hover, .search-btn:hover {
+      background-color: #05775b;
+      color: #fff;
+    }
+
+    /* Sous-menu */
+    .submenu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      list-style: none;
+      background: #f5f5dc;
+      padding: 0.5rem 0;
+      margin: 0;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      min-width: 200px;
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+    }
+
+    .submenu li a {
+      display: block;
+      padding: 10px 14px;
+      color: #05775b;
+      white-space: nowrap;
+    }
+
+    .submenu li a:hover {
+      background: #05775b;
+      color: #fff;
+    }
+
+    /* Affiche le sous-menu si on survole le parent OU le sous-menu */
+    #navLinks li:hover > .submenu,
+    #navLinks li .submenu:hover {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* === DIAPORAMA === */
+    .hero {
+      position: relative;
+      color: white;
+      text-align: center;
+      padding: 8rem 1rem;
+      overflow: hidden;
+    }
+
+    .slideshow-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .mySlides {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .mySlides img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .fade {
+      animation: fadeEffect 1.5s;
+    }
+
+    @keyframes fadeEffect {
+      from {opacity: .4}
+      to {opacity: 1}
+    }
+
+    .cta {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .cta a {
+      padding: 1rem 2rem;
+      background-color: #05775b;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .cta a:hover {
+      background-color: #045c47;
+    }
+
+    footer {
+      background-color: #05775b;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 5rem;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-title"> 
+    <a href="index.html"><img src="logo.jpg" alt="Logo Fanfare" /></a>
+    <div class="center-text">
+      <h1>Fanfare La Belle Mélodie du Christ</h1>
+      <p>Harmonie, louange et fraternité</p>
+    </div>
+    <img src="ARS.jpg" alt="Logo droit" />
+  </div>
+</header>
+
+<!-- === NAVIGATION INTÉGRÉE === -->
+<nav>
+  <ul id="navLinks">
+    <li><a href="accueil.html">Accueil</a></li>
+    <li>
+      <a href="#">Qui sommes-nous ? ▼</a>
+      <ul class="submenu">
+        <li><a href="historique.html">Historique</a></li>
+        <li><a href="directeur.html">Directeur</a></li>
+        <li><a href="Membre.html">Membres</a></li>
+        <li><a href="bureau.html">Bureau et Commission musicale</a></li>
+        <li><a href="biographie.html">Biographies</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#">Nos Réalisations ▼</a>
+      <ul class="submenu">
+        <li><a href="nos.html">Nos Solistes</a></li>
+        <li><a href="anre.html">Enregistrement et Résultats</a></li>
+        <li><a href="https://www.tiktok.com/@b_right.09">Vidéo</a></li>
+      </ul>
+    </li>
+    <li><a href="galerie.html">Galerie</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="calendrier.html">Calendrier</a></li>
+    <li><a href="Instruments.html">Nos Instruments</a></li>
+    <li><a href="inscription.html">Inscription</a></li>
+    <li><a href="login.html">Connexion</a></li>
+    <li><button class="search-btn" id="searchBtn">🔍</button></li>
+  </ul>
+</nav>
+
+<!-- === SECTION HERO AVEC DIAPORAMA === -->
+<section class="hero">
+  <div class="slideshow-container">
+    <div class="mySlides fade">
+      <img src="f.jpg" alt="Photo 1">
+    </div>
+    <div class="mySlides fade">
+      <img src="aae.jpg" alt="Photo 2">
+    </div>
+    <div class="mySlides fade">
+      <img src="har .jpg" alt="Photo 3">
+    </div>
+  </div>
+
+  <h2>Bienvenue sur notre site officiel</h2>
+  <p>Rejoignez-nous pour célébrer la foi en musique !</p>
+  <div class="cta">
+    <a href="contact.html">Nous rejoindre</a>
+    <a href="https://www.tiktok.com/@b_right.09">Voir nos Prestations</a>
+  </div>
+</section>
+
+<section>
+  <p>La Belle Mélodie du Christ est une fanfare chrétienne dédiée à la louange, à l'excellence musicale et à la fraternité.</p>
+</section>
+
+
+<section>
+  <p>Email : labellemelodieduchrist@gmail.com</p>
+  <p>Téléphone : +228 90 99 77 58</p>
+  <p>Suivez-nous : Facebook | Instagram | YouTube</p>
+</section>
+
+<footer>
+  <p>&copy; 2025 Fanfare La Belle Mélodie du Christ. Tous droits réservés.</p>
+</footer>
+
+<script>
+  /* === DIAPORAMA AUTOMATIQUE === */
+  let slideIndex = 0;
+  showSlides();
+
+  function showSlides() {
+    let slides = document.getElementsByClassName("mySlides");
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";  
+    }
+    slideIndex++;
+    if (slideIndex > slides.length) {slideIndex = 1}    
+    slides[slideIndex-1].style.display = "block";  
+    setTimeout(showSlides, 4000); // Change toutes les 4s
+  }
+</script>
+
+</body>
+</html>

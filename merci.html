@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Merci pour votre message</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      color: #05775b;
+    }
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      margin-bottom: 1rem;
+    }
+    a {
+      text-decoration: none;
+      color: #05775b;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Merci pour votre message !</h1>
+    <p>Nous vous répondrons dès que possible.</p>
+    <p><a href="index.html">Retour à l'accueil</a></p>
+  </div>
+</body>
+</html>
+
+<style>
+body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-box {
+      background-color: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #05775b;
+    }
+
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 0.5rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #05775b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #045e49;
+    }
+
+    .error {
+      color: red;
+      margin-top: 1rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body> 
+
+  
+
+<div class="login-box">
+  <h2>Connexion</h2>
+  <form id="loginForm">
+    <label for="identifiant">Identifiant :</label>
+    <input type="text" id="identifiant" required>
+
+    <label for="motdepasse">Mot de passe :</label>
+    <input type="password" id="motdepasse" required>
+
+    <button type="submit">Se Connecter</button>
+
+    <div class="error" id="errorMsg"></div>
+  </form>
+</div>
+
+<script>
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // Empêche l'envoi classique
+
+    const identifiantCorrect = "bellemélodie.com";
+    const motDePasseCorrect = "12345";
+
+    const identifiant = document.getElementById('identifiant').value.trim();
+    const motdepasse = document.getElementById('motdepasse').value;
+
+    if (identifiant === identifiantCorrect && motdepasse === motDePasseCorrect) {
+      // Redirection vers info.html
+      window.location.href = "info.html";
+    } else {
+      document.getElementById('errorMsg').textContent = "Identifiant ou mot de passe incorrect.";
+    }
+  });
+</script>
+
+</body>
+</html>
+
+
